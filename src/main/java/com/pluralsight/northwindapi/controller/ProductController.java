@@ -1,15 +1,12 @@
 package com.pluralsight.northwindapi.controller;
 
-import com.pluralsight.northwindapi.model.*;
+import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.repository.ProductRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.*;
-
+import java.util.List;
 @RestController
 @RequestMapping("/api/products")
-
 public class ProductController {
 
     private final ProductRepository productRepository;
@@ -24,9 +21,9 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable int id) {
-        Optional<Product> product = productRepository.findById(id-1);
-        if (product.isPresent()){
+    public ResponseEntity<Product> getProductById(@PathVariable Integer id) {
+        var product = productRepository.findById(id);
+        if (product.isPresent()) {
             return ResponseEntity.ok(product.get());
         }
         return ResponseEntity.notFound().build();
@@ -42,21 +39,21 @@ public class ProductController {
 //            }
 //        }
 //        if (!isPresent) {
-//            product.setProductId(productList.size());
+//            product.setProductId(productList.size() + 1);
 //            productList.add(product);
 //        }
 //        return getProductById(productList.size());
 //    }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Object> updateProduct(@PathVariable int id, @RequestBody Product changes) {
-        ResponseEntity<Object> responseEntity = ResponseEntity.notFound().build();
-        Optional<Product> product = productRepository.findById(id-1);
-        if (product.isPresent()){
-            responseEntity = ResponseEntity.ok(product.get());
-        }
-        return responseEntity;
-    }
+//    @PutMapping("/{id}")
+//    public ResponseEntity<Object> updateProduct(@PathVariable int id, @RequestBody Product changes) {
+//        ResponseEntity<Object> responseEntity = ResponseEntity.notFound().build();
+//        Optional<Product> product = productRepository.findById(id-1);
+//        if (product.isPresent()){
+//            responseEntity = ResponseEntity.ok(product.get());
+//        }
+//        return responseEntity;
+//    }
 
 //    @DeleteMapping("/{id}")
 //    public void deleteProduct(@PathVariable int id) {
@@ -67,8 +64,4 @@ public class ProductController {
 //            }
 //        }
 //    }
-
-    public ProductRepository getProductRepository() {
-        return productRepository;
-    }
 }

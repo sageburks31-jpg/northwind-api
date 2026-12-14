@@ -15,7 +15,30 @@ public class Product {
 
     @Column(name = "ProductName")
     private String productName;
+
+    @Column(name = "SupplierID")
+    private Integer supplierId;
+
+    @Column(name = "CategoryID")
+    private Integer categoryId;
+
+    @Column(name = "QuantityPerUnit")
+    private String quantityPerUnit;
+
+    @Column(name = "UnitPrice")
     private BigDecimal unitPrice;
+
+    @Column(name = "UnitsInStock")
+    private Integer unitsInStock;
+
+    @Column(name = "UnitsOnOrder")
+    private Integer unitsOnOrder;
+
+    @Column(name = "ReorderLevel")
+    private Integer reorderLevel;
+
+    @Column(name = "Discontinued")
+    private Integer discontinued;
 
     public Product() {
         this.productId = null;
