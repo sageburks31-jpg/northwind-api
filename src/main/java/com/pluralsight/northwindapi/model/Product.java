@@ -1,15 +1,25 @@
 package com.pluralsight.northwindapi.model;
 
+import jakarta.persistence.*;
+
 import java.math.*;
 
+@Entity
+@Table(name = "products")
 public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ProductID")
     private Integer productId;
+
+    @Column(name = "ProductName")
     private String productName;
     private BigDecimal unitPrice;
 
     public Product() {
         this.productId = null;
-        this.productName = "unknown 404";
+        this.productName = "422 Unprocessable Entity";
         this.unitPrice = null;
     }
     public Product(Integer productId, String productName, BigDecimal unitPrice) {
