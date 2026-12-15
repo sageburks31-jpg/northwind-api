@@ -10,24 +10,33 @@ public class Supplier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "SupplierID")
-    private Integer supplierID = null;
+    private Integer supplierID;
 
     @Column(name = "CompanyName")
-    private String companyName = "422 Unprocessable Entity";
+    private String companyName;
 
     @Column(name = "ContactName")
-    private String contactName = null;
+    private String contactName;
 
     @Column(name = "City")
-    private String city = null;
+    private String city;
 
     @Column(name = "Country")
-    private String country = null;
+    private String country;
 
     @Column(name = "Phone")
-    private String phone = null;
+    private String phone;
 
     public Supplier() {
+    }
+
+    public Supplier( String companyName, String country) {
+        this.supplierID = null;
+        this.companyName = companyName;
+        this.contactName = null;
+        this.city = null;
+        this.country = country;
+        this.phone = null;
     }
 
     public Supplier(Integer supplierID, String companyName, String contactName, String city, String country, String phone) {

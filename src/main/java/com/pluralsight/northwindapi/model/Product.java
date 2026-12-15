@@ -41,14 +41,24 @@ public class Product {
     private Integer discontinued;
 
     public Product() {
-        this.productId = null;
-        this.productName = "422 Unprocessable Entity";
-        this.unitPrice = null;
     }
 
     public Product(String productName, BigDecimal unitPrice) {
         this.productName = productName;
         this.unitPrice = unitPrice;
+    }
+
+    public Product(Integer productId, String productName, Integer supplierId, Integer categoryId, String quantityPerUnit, BigDecimal unitPrice, Integer unitsInStock, Integer unitsOnOrder, Integer reorderLevel, Integer discontinued) {
+        this.productId = productId;
+        this.productName = productName;
+        this.supplierId = supplierId;
+        this.categoryId = categoryId;
+        this.quantityPerUnit = quantityPerUnit;
+        this.unitPrice = unitPrice;
+        this.unitsInStock = unitsInStock;
+        this.unitsOnOrder = unitsOnOrder;
+        this.reorderLevel = reorderLevel;
+        this.discontinued = discontinued;
     }
 
     public Integer getProductId() {

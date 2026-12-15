@@ -20,24 +20,24 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> getAllSuppliers() {
+    public List<Product> getAllProduct() {
         return productService.getAllProduct();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getSupplierById(@PathVariable int id) {
-        Optional<Product> supplier = productService.getProductById(id);
-        return supplier.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<Product> getProductById(@PathVariable int id) {
+        Optional<Product> product = productService.getProductById(id);
+        return product.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<Product> addSupplier(@RequestBody Product Supplier) {
-        Product savedSupplier = productService.addProduct(Supplier);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
+    public ResponseEntity<Product> addProduct(@RequestBody Product product) {
+        Product savedProduct = productService.addProduct(product);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product> updateSupplier(@PathVariable int id, @RequestBody Product actor) {
+    public ResponseEntity<Product> updateProduct(@PathVariable int id, @RequestBody Product actor) {
         if (!productService.ProductExists(id)) {
             return ResponseEntity.notFound().build();
         }
