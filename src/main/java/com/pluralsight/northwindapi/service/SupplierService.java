@@ -26,8 +26,8 @@ public class SupplierService {
         return supplierRepository.save(actor);
     }
 
-    public boolean SupplierNotExists(int id) {
-        return !supplierRepository.existsById(id);
+    public boolean SupplierExists(int id) {
+        return supplierRepository.existsById(id);
     }
 
     public Supplier updateSupplier(int id, Supplier supplier) {

@@ -16,6 +16,7 @@ public class SupplierController {
 
     public SupplierController(SupplierService supplierService) {
         this.supplierService = supplierService;
+        supplierService.SupplierExists(1);
     }
 
     @GetMapping
@@ -37,7 +38,7 @@ public class SupplierController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Supplier> updateSupplier(@PathVariable int id, @RequestBody Supplier actor) {
-        if (supplierService.SupplierNotExists(id)) {
+        if (!supplierService.SupplierExists(id)) {
             return ResponseEntity.notFound().build();
         }
         Supplier updatedActor = supplierService.updateSupplier(id, actor);
@@ -46,7 +47,7 @@ public class SupplierController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteSupplier(@PathVariable int id) {
-        if (supplierService.SupplierNotExists(id)) {
+        if (!supplierService.SupplierExists(id)) {
             return ResponseEntity.notFound().build();
         }
         supplierService.deleteSupplier(id);
