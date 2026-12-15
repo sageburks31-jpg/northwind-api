@@ -1,11 +1,12 @@
 package com.pluralsight.northwindapi.controller;
 
-import com.pluralsight.northwindapi.model.*;
+import com.pluralsight.northwindapi.model.Supplier;
 import com.pluralsight.northwindapi.service.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/suppliers")
@@ -19,27 +20,36 @@ public class SupplierController {
 
     @GetMapping
     public List<Supplier> getAllSuppliers() {
-        return supplierService.getAllProducts();
+        return supplierService.getAllSuppliers();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Supplier> getProductById(@PathVariable Integer id) {
-        return supplierService.getProductById(id);
+    public ResponseEntity<Supplier> getSupplierById(@PathVariable int id) {
+        Optional<Supplier> supplier = supplierService.getSupplierById(id);
+        return supplier.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<Supplier> addProduct(@RequestBody Supplier product) {
-        Supplier savedProduct = supplierService.addProduct(product);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
+    public ResponseEntity<Supplier> addSupplier(@RequestBody Supplier Supplier) {
+        Supplier savedSupplier = supplierService.addSupplier(Supplier);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> updateProduct(@PathVariable int id, @RequestBody Supplier changes) {
-        return supplierService.updateProduct(id, changes);
+    public ResponseEntity<Supplier> updateSupplier(@PathVariable int id, @RequestBody Supplier actor) {
+        if (!supplierService.SupplierExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        Supplier updatedActor = supplierService.updateSupplier(id, actor);
+        return ResponseEntity.ok(updatedActor);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
-        return supplierService.deleteProduct(id);
+    public ResponseEntity<Void> deleteSupplier(@PathVariable int id) {
+        if (!supplierService.SupplierExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        supplierService.deleteSupplier(id);
+        return ResponseEntity.noContent().build();
     }
 }
