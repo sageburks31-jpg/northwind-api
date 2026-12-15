@@ -2,45 +2,44 @@ package com.pluralsight.northwindapi.controller;
 
 import com.pluralsight.northwindapi.model.*;
 import com.pluralsight.northwindapi.service.*;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/products")
+@RequestMapping("/api/Suppliers")
 public class SupplierController {
 
-    private final SupplierService productService;
+    private final SupplierService supplierService;
 
-    public SupplierController(SupplierService productService) {
-        this.productService = productService;
+    public SupplierController(SupplierService supplierService) {
+        this.supplierService = supplierService;
     }
 
     @GetMapping
     public List<Supplier> getAllSuppliers() {
-        return productService.getAllProducts();
+        return supplierService.getAllProducts();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Supplier> getProductById(@PathVariable Integer id) {
-        return productService.getProductById(id);
+        return supplierService.getProductById(id);
     }
 
     @PostMapping
     public ResponseEntity<Supplier> addProduct(@RequestBody Supplier product) {
-        Supplier savedProduct = productService.addProduct(product);
+        Supplier savedProduct = supplierService.addProduct(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Object> updateProduct(@PathVariable int id, @RequestBody Supplier changes) {
-        return productService.updateProduct(id, changes);
+        return supplierService.updateProduct(id, changes);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
-        return productService.deleteProduct(id);
+        return supplierService.deleteProduct(id);
     }
 }

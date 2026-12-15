@@ -1,0 +1,133 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Northwind API
+meta:
+  id: wrk_68383ea0a95c4d9ba92094aa993918c4
+  created: 1797020142488
+  modified: 1797348472057
+  description: ""
+collection:
+  - url: http://localhost:8080/api/products
+    name: test, Request to add product to list
+    meta:
+      id: req_f1ffdf1dc43b41a6be15cceea16b824c
+      created: 1797020157108
+      modified: 1797303296362
+      isPrivate: false
+      description: ""
+      sortKey: -1797160191305.5
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"productName": "Niku",
+        	"unitPrice": 97.00 
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: test, Request to see all products
+    meta:
+      id: req_db551f1b31b446feadf8754dd695dc5d
+      created: 1797020534915
+      modified: 1797299159105
+      isPrivate: false
+      description: ""
+      sortKey: -1797020157008
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: test, Request to Delete by id
+    meta:
+      id: req_a425732b73ce453a8cf67c31b3d76ec2
+      created: 1797021138496
+      modified: 1797299470519
+      isPrivate: false
+      description: ""
+      sortKey: -1797021138496
+    method: DELETE
+    parameters:
+      - name: id
+        value: "5"
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products/1
+    name: test, Request to see product by id
+    meta:
+      id: req_66fcd0523a4f42cfa94c98e4586204e4
+      created: 1797299170726
+      modified: 1797303432515
+      isPrivate: false
+      description: ""
+      sortKey: -1797020156908
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/products
+    name: test, Request to update product by product entity
+    meta:
+      id: req_e0749b29c7d14f438b4feb85bff5cc2f
+      created: 1797299244115
+      modified: 1797299575347
+      isPrivate: false
+      description: ""
+      sortKey: -1797299244115
+    method: PUT
+    body:
+      mimeType: application/json
+      text: '{"id":12, "productName": "Niku", "unitPrice": 97.00 }'
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_737b490f3c45971043f344623934d83ffda480f9
+    created: 1797020142536
+    modified: 1797020142536
+environments:
+  name: Base Environment
+  meta:
+    id: env_737b490f3c45971043f344623934d83ffda480f9
+    created: 1797020142517
+    modified: 1797020142517
+    isPrivate: false

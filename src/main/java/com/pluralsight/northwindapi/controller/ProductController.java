@@ -4,7 +4,6 @@ import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.service.ProductService;
 
 import org.springframework.http.*;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
