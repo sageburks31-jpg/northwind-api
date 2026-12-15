@@ -2,8 +2,11 @@ package com.pluralsight.northwindapi.controller;
 
 import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.service.ProductService;
+
+import org.springframework.http.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.*;
 
 @RestController
@@ -28,7 +31,8 @@ public class ProductController {
 
     @PostMapping
     public ResponseEntity<Product> addProduct(@RequestBody Product product) {
-        return productService.addProduct(product);
+        Product savedProduct = productService.addProduct(product);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
     @PutMapping("/{id}")
@@ -36,7 +40,8 @@ public class ProductController {
         return productService.updateProduct(id, changes);
     }
 
-    public void deleteProductById(@PathVariable int id) {
-        productService.deleteProductById(id);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
+        return productService.deleteProduct(id);
     }
 }
