@@ -45,8 +45,8 @@ public class Product {
         this.productName = "422 Unprocessable Entity";
         this.unitPrice = null;
     }
-    public Product(Integer productId, String productName, BigDecimal unitPrice) {
-        this.productId = productId;
+
+    public Product(String productName, BigDecimal unitPrice) {
         this.productName = productName;
         this.unitPrice = unitPrice;
     }
@@ -70,5 +70,61 @@ public class Product {
     }
     public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
+    }
+
+    public Integer getSupplierId() {
+        return supplierId;
+    }
+
+    public void setSupplierId(Integer supplierId) {
+        this.supplierId = supplierId;
+    }
+
+    public Integer getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public String getQuantityPerUnit() {
+        return quantityPerUnit;
+    }
+
+    public void setQuantityPerUnit(String quantityPerUnit) {
+        this.quantityPerUnit = quantityPerUnit;
+    }
+
+    public Integer getUnitsInStock() {
+        return unitsInStock;
+    }
+
+    public void setUnitsInStock(Integer unitsInStock) {
+        this.unitsInStock = unitsInStock;
+    }
+
+    public Integer getUnitsOnOrder() {
+        return unitsOnOrder;
+    }
+
+    public void setUnitsOnOrder(Integer unitsOnOrder) {
+        this.unitsOnOrder = unitsOnOrder;
+    }
+
+    public Integer getReorderLevel() {
+        return reorderLevel;
+    }
+
+    public void setReorderLevel(Integer reorderLevel) {
+        this.reorderLevel = reorderLevel;
+    }
+
+    public Integer getDiscontinued() {
+        return discontinued;
+    }
+
+    public void setDiscontinued(Integer discontinued) {
+        this.discontinued = discontinued;
     }
 }
