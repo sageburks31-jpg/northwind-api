@@ -1,0 +1,287 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Northwind API
+meta:
+  id: wrk_68383ea0a95c4d9ba92094aa993918c4
+  created: 1797020142488
+  modified: 1797348472057
+  description: ""
+collection:
+  - name: Supplier
+    meta:
+      id: fld_1d2ed23ef7d241b4bf4d34768b93a36a
+      created: 1797362426538
+      modified: 1797362426538
+      sortKey: -1797362426540
+      description: ""
+    children:
+      - url: http://localhost:8080/api/suppliers
+        name: test, Request to see all Suppliers
+        meta:
+          id: req_84be8e70cdec4adc9e3cfcdef780cd8e
+          created: 1797362504494
+          modified: 1797362512266
+          isPrivate: false
+          description: ""
+          sortKey: -1797362431899
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/suppliers/1
+        name: test, Request to Add Supplier to list
+        meta:
+          id: req_bcc7fef7ec4442019921288330012a4e
+          created: 1797362537543
+          modified: 1797362542513
+          isPrivate: false
+          description: ""
+          sortKey: -1797180691130.5
+        method: POST
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - name: specified Request folder
+        meta:
+          id: fld_c64b5c96d9ff4e438215356063aae2ed
+          created: 1797363141453
+          modified: 1797363148326
+          sortKey: -1797271561502.25
+          description: ""
+        children:
+          - url: http://localhost:8080/api/suppliers/1
+            name: test, Request to Update Supplier by Supplier entity
+            meta:
+              id: req_926296a7bcb1413582c7de8711a7288f
+              created: 1797362578774
+              modified: 1797363183868
+              isPrivate: false
+              description: ""
+              sortKey: -1797363110234
+            method: PUT
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - name: Delete Folder
+            meta:
+              id: fld_314284366f194c238c962237c09d9fc1
+              created: 1797363141453
+              modified: 1797363141453
+              sortKey: -1797363079095
+              description: ""
+            children:
+              - url: http://localhost:8080/api/suppliers/1
+                name: test, Request to Delete Supplier by id
+                meta:
+                  id: req_b340483d42194a9d8cbd5c9dee0cfb22
+                  created: 1797362607862
+                  modified: 1797363181602
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1797363181546
+                method: DELETE
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Get Folder
+            meta:
+              id: fld_76358aba459d401586913d7c5907ffba
+              created: 1797363141453
+              modified: 1797363141453
+              sortKey: -1797363110134
+              description: ""
+            children:
+              - url: http://localhost:8080/api/suppliers/1
+                name: test, Request to see Supplier by Id
+                meta:
+                  id: req_9f1561f2fcee4086933abe46f13a4ba8
+                  created: 1797352054838
+                  modified: 1797363173194
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1797363173146
+                method: GET
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+  - name: Product
+    meta:
+      id: fld_76f37a08a8d1499bb67343e7c190b39a
+      created: 1797362455692
+      modified: 1797362455692
+      sortKey: -1797362455692
+      description: ""
+    children:
+      - url: http://localhost:8080/api/products
+        name: test, Request to add product to list
+        meta:
+          id: req_f1ffdf1dc43b41a6be15cceea16b824c
+          created: 1797020157108
+          modified: 1797362462927
+          isPrivate: false
+          description: ""
+          sortKey: -1797362459880
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"productName": "Niku",
+            	"unitPrice": 97.00 
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/products
+        name: test, Request to see all products
+        meta:
+          id: req_db551f1b31b446feadf8754dd695dc5d
+          created: 1797020534915
+          modified: 1797362969080
+          isPrivate: false
+          description: ""
+          sortKey: -1797362955126
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - name: "specified Request folder "
+        meta:
+          id: fld_e7388c0677bd411db72751b90979022b
+          created: 1797363014750
+          modified: 1797363014750
+          sortKey: -1797362705359
+          description: ""
+        children:
+          - url: http://localhost:8080/api/products
+            name: test, Request to update product by product entity
+            meta:
+              id: req_e0749b29c7d14f438b4feb85bff5cc2f
+              created: 1797299244115
+              modified: 1797363193861
+              isPrivate: false
+              description: ""
+              sortKey: -1797363110234
+            method: PUT
+            body:
+              mimeType: application/json
+              text: '{"id":9, "productName": "Niku", "unitPrice": 97.00 }'
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - name: Delete Folder
+            meta:
+              id: fld_0a63e013a06f421f8605c2176f91b6bd
+              created: 1797363079095
+              modified: 1797363079095
+              sortKey: -1797363079095
+              description: ""
+            children:
+              - url: http://localhost:8080/api/products/13
+                name: test, Request to Delete product by id
+                meta:
+                  id: req_a425732b73ce453a8cf67c31b3d76ec2
+                  created: 1797021138496
+                  modified: 1797363084828
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1797363084763
+                method: DELETE
+                parameters:
+                  - name: id
+                    value: "5"
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Get Folder
+            meta:
+              id: fld_d7b601fc432546789f5d14f9968a928c
+              created: 1797363110134
+              modified: 1797363110134
+              sortKey: -1797363110134
+              description: ""
+            children:
+              - url: http://localhost:8080/api/products/1
+                name: test, Request to see product by id
+                meta:
+                  id: req_ddda92d0bcdb4e22b367a50fe7f56d9f
+                  created: 1797363014750
+                  modified: 1797363113685
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1797363113628
+                method: GET
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_737b490f3c45971043f344623934d83ffda480f9
+    created: 1797020142536
+    modified: 1797020142536
+environments:
+  name: Base Environment
+  meta:
+    id: env_737b490f3c45971043f344623934d83ffda480f9
+    created: 1797020142517
+    modified: 1797020142517
+    isPrivate: false
