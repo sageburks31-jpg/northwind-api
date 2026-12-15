@@ -10,80 +10,80 @@ public class Supplier {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "SupplierID")
-    private Integer SupplierID = null;
+    private Integer supplierID = null;
 
     @Column(name = "CompanyName")
-    private String CompanyName = "422 Unprocessable Entity";
+    private String companyName = "422 Unprocessable Entity";
 
     @Column(name = "ContactName")
-    private String ContactName = null;
+    private String contactName = null;
 
     @Column(name = "City")
-    private String City = null;
+    private String city = null;
 
     @Column(name = "Country")
-    private String Country = null;
+    private String country = null;
 
     @Column(name = "Phone")
-    private String Phone = null;
+    private String phone = null;
 
     public Supplier() {
     }
 
     public Supplier(Integer supplierID, String companyName, String contactName, String city, String country, String phone) {
-        SupplierID = supplierID;
-        CompanyName = companyName;
-        ContactName = contactName;
-        City = city;
-        Country = country;
-        Phone = phone;
+        this.supplierID = supplierID;
+        this.companyName = companyName;
+        this.contactName = contactName;
+        this.city = city;
+        this.country = country;
+        this.phone = phone;
     }
 
     public Integer getSupplierID() {
-        return SupplierID;
+        return supplierID;
     }
 
     public void setSupplierID(Integer supplierID) {
-        SupplierID = supplierID;
+        this.supplierID = supplierID;
     }
 
     public String getCompanyName() {
-        return CompanyName;
+        return companyName;
     }
 
     public void setCompanyName(String companyName) {
-        CompanyName = companyName;
+        this.companyName = companyName;
     }
 
     public String getContactName() {
-        return ContactName;
+        return contactName;
     }
 
     public void setContactName(String contactName) {
-        ContactName = contactName;
+        this.contactName = contactName;
     }
 
     public String getCity() {
-        return City;
+        return city;
     }
 
     public void setCity(String city) {
-        City = city;
+        this.city = city;
     }
 
     public String getCountry() {
-        return Country;
+        return country;
     }
 
     public void setCountry(String country) {
-        Country = country;
+        this.country = country;
     }
 
     public String getPhone() {
-        return Phone;
+        return phone;
     }
 
     public void setPhone(String phone) {
-        Phone = phone;
+        this.phone = phone;
     }
 }
