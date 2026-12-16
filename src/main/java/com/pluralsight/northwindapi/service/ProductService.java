@@ -2,7 +2,6 @@ package com.pluralsight.northwindapi.service;
 
 import com.pluralsight.northwindapi.model.Product;
 import com.pluralsight.northwindapi.repository.ProductRepository;
-
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -31,12 +30,20 @@ public class ProductService {
         return productRepository.existsById(id);
     }
 
-    public Product updateSupplier(int id, Product product) {
-        product.setProductId(id+1);
+    public Product updateProduct(int id, Product product) {
+        product.setProductId(id);
         return productRepository.save(product);
     }
 
     public void deleteProduct(int id) {
         productRepository.deleteById(id);
+    }
+
+    public List<Product> getProductBySearch(String id) {
+        return productRepository.findByProductNameContainingIgnoreCase(id);
+    }
+
+    public List<Product> getProductByCategory(String id) {
+        return productRepository.findByCategoryId(id);
     }
 }

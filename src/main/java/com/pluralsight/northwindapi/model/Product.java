@@ -1,11 +1,13 @@
 package com.pluralsight.northwindapi.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.DynamicInsert;
 
 import java.math.*;
 
 @Entity
 @Table(name = "products")
+@DynamicInsert
 public class Product {
 
     @Id

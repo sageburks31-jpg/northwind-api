@@ -41,7 +41,7 @@ public class ProductController {
         if (!productService.ProductExists(id)) {
             return ResponseEntity.notFound().build();
         }
-        Product updatedActor = productService.updateSupplier(id, actor);
+        Product updatedActor = productService.updateProduct(id, actor);
         return ResponseEntity.ok(updatedActor);
     }
 
@@ -52,5 +52,15 @@ public class ProductController {
         }
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public List<Product> getProductBySearch(@RequestParam String name) {
+        return productService.getProductBySearch(name);
+    }
+
+    @GetMapping("/category={categoryId}")
+    public List<Product> getProductByCategory(@PathVariable String categoryId) {
+        return productService.getProductByCategory(categoryId);
     }
 }

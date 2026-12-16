@@ -1,10 +1,11 @@
 package com.pluralsight.northwindapi.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.DynamicInsert;
 
 @Entity
 @Table(name = "suppliers")
-
+@DynamicInsert
 public class Supplier {
 
     @Id
@@ -31,12 +32,8 @@ public class Supplier {
     }
 
     public Supplier( String companyName, String country) {
-        this.supplierID = null;
         this.companyName = companyName;
-        this.contactName = null;
-        this.city = null;
         this.country = country;
-        this.phone = null;
     }
 
     public Supplier(Integer supplierID, String companyName, String contactName, String city, String country, String phone) {
