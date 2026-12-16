@@ -55,7 +55,12 @@ public class SupplierController {
     }
 
     @GetMapping("/search")
-    public List<Supplier> getProductBySearch(@RequestParam String name) {
-        return supplierService.getProductBySearch(name);
+    public List<Supplier> getSupplierBySearch(@RequestParam String name) {
+        return supplierService.getSupplierBySearch(name);
+    }
+
+    @GetMapping("/country={Country}")
+    public List<Supplier> getSupplierByCountry(@RequestParam String Country) {
+        return supplierService.getSupplierByCountry(Country);
     }
 }

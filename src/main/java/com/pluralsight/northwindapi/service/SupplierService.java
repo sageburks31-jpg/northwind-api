@@ -39,7 +39,11 @@ public class SupplierService {
         supplierRepository.deleteById(id);
     }
 
-    public List<Supplier> getProductBySearch(String id) {
+    public List<Supplier> getSupplierBySearch(String id) {
         return supplierRepository.findByCompanyNameContainingIgnoreCase(id);
+    }
+
+    public List<Supplier> getSupplierByCountry(String id) {
+        return supplierRepository.findByCountryContainingIgnoreCase(id);
     }
 }

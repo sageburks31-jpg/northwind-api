@@ -8,5 +8,6 @@ import java.util.List;
 public interface SupplierRepository extends JpaRepository<Supplier, Integer> {
 
     List<Supplier> findByCompanyNameContainingIgnoreCase(String companyName);
+    List<Supplier> findByCountryContainingIgnoreCase(String countryName);
 
 }
