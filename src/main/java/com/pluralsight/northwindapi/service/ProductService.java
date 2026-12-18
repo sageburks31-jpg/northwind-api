@@ -43,7 +43,7 @@ public class ProductService {
         return productRepository.findByProductNameContainingIgnoreCase(id);
     }
 
-    public List<Product> getProductByCategory(String id) {
+    public List<Product> getProductByCategory(int id) {
         return productRepository.findByCategoryId(id);
     }
 }

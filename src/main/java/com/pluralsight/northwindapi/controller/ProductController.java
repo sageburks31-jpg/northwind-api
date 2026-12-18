@@ -59,8 +59,8 @@ public class ProductController {
         return productService.getProductBySearch(name);
     }
 
-    @GetMapping("/category={categoryId}")
-    public List<Product> getProductByCategory(@PathVariable String categoryId) {
+    @GetMapping("/category/{categoryId}")
+    public List<Product> getProductByCategory(@PathVariable int categoryId) {
         return productService.getProductByCategory(categoryId);
     }
 }
