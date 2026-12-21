@@ -15,7 +15,7 @@ public class ProductService {
     }
 
     public List<Product> getAllProduct() {
-        return productRepository.findAll();
+        return productRepository.findAllWithCategory();
     }
 
     public Optional<Product> getProductById(int id) {
