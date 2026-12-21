@@ -170,4 +170,5 @@ public class Order {
     public void setFreight(BigDecimal freight) {
         this.freight = freight;
     }
+
 }
