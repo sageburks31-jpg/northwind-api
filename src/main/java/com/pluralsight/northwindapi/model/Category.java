@@ -1,17 +1,19 @@
 package com.pluralsight.northwindapi.model;
 
-
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.DynamicInsert;
 
+@JsonIgnoreProperties("hibernateLazyInitializer")
 @Entity
 @Table(name = "categories")
 @DynamicInsert
 public class Category {
 
-    @Column(name = "CategoryId")
+    @Id
     private Integer categoryId;
 
     @Column(name = "CategoryName")
