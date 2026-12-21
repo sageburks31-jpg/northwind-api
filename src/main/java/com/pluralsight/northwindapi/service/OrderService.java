@@ -1,52 +1,50 @@
 package com.pluralsight.northwindapi.service;
 
-
 import com.pluralsight.northwindapi.model.*;
 import com.pluralsight.northwindapi.repository.OrderRepository;
 import org.springframework.stereotype.*;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class OrderService {
 
     private final OrderRepository orderRepository;
 
-    public OrderService(OrderRepository productRepository) {
-        this.orderRepository = productRepository;
+    public OrderService(OrderRepository orderRepository) {
+        this.orderRepository = orderRepository;
     }
 
-    public List<Order> getAllProduct() {
+    public List<Order> getAllOrder() {
         return orderRepository.findAll();
     }
 
-    public Optional<Order> getProductById(int id) {
+    public Optional<Order> getOrderById(int id) {
         return orderRepository.findById(id);
     }
 
-    public Order addProduct(Order actor) {
+    public Order addOrder(Order actor) {
         return orderRepository.save(actor);
     }
 
-    public boolean ProductExists(int id) {
+    public boolean OrderExists(int id) {
         return orderRepository.existsById(id);
     }
 
-    public Order updateProduct(int id, Order product) {
+    public Order updateOrder(int id, Order product) {
         product.setOrderID(id);
         return orderRepository.save(product);
     }
 
-    public void deleteProduct(int id) {
+    public void deleteOrder(int id) {
         orderRepository.deleteById(id);
     }
 
-    public List<Order> getProductByCustomerId(String id) {
+    public List<Order> getOrderByCustomerId(String id) {
         return orderRepository.findByCustomerId(id);
     }
 
-    public List<Order> getProductByEmployeeId(int id) {
+    public List<Order> getOrderByEmployeeId(int id) {
         return orderRepository.findByEmployeeId(id);
     }
 }
