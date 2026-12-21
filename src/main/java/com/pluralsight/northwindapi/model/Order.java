@@ -13,8 +13,8 @@ public class Order {
     @Id
     private Integer orderID;
 
-    @Column(name = "EmployeeID")
-    private Integer employeeID;
+    @Column(name = "EmployeeId")
+    private Integer employeeId;
 
     @Column(name = "ShipName")
     private Integer shipName;
@@ -35,8 +35,8 @@ public class Order {
     private Integer shipCountry;
 
     //str
-    @Column(name = "CustomerID")
-    private String customerID;
+    @Column(name = "CustomerId")
+    private String customerId;
 
     @Column(name = "ShipVia")
     private String shipVia;
@@ -58,14 +58,14 @@ public class Order {
     public Order() {
     }
     public Order(Integer employeeID, Integer shipName, Integer shipAddress, Integer shipCity, Integer shipRegion, Integer shipPostalCode, Integer shipCountry, String customerID, String shipVia, LocalDate orderDate, LocalDate requiredDate, LocalDate shippedDate, BigDecimal freight) {
-        this.employeeID = employeeID;
+        this.employeeId = employeeID;
         this.shipName = shipName;
         this.shipAddress = shipAddress;
         ShipCity = shipCity;
         this.shipRegion = shipRegion;
         this.shipPostalCode = shipPostalCode;
         this.shipCountry = shipCountry;
-        this.customerID = customerID;
+        this.customerId = customerID;
         this.shipVia = shipVia;
         this.orderDate = orderDate;
         this.requiredDate = requiredDate;
@@ -81,10 +81,10 @@ public class Order {
     }
 
     public Integer getEmployeeID() {
-        return employeeID;
+        return employeeId;
     }
     public void setEmployeeID(Integer employeeID) {
-        this.employeeID = employeeID;
+        this.employeeId = employeeID;
     }
 
     public Integer getShipName() {
@@ -129,11 +129,11 @@ public class Order {
         this.shipCountry = shipCountry;
     }
 
-    public String getCustomerID() {
-        return customerID;
+    public String getCustomerId() {
+        return customerId;
     }
-    public void setCustomerID(String customerID) {
-        this.customerID = customerID;
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
     }
 
     public String getShipVia() {
