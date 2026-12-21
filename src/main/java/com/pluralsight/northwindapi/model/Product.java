@@ -24,6 +24,10 @@ public class Product {
     @Column(name = "CategoryID")
     private Integer categoryId;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CategoryID", insertable = false, updatable = false)
+    private Category category;
+
     @Column(name = "QuantityPerUnit")
     private String quantityPerUnit;
 
@@ -68,6 +72,13 @@ public class Product {
     }
     public void setProductId(Integer productId) {
         this.productId = productId;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     public String getProductName() {

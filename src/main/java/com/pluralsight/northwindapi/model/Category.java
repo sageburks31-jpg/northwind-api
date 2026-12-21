@@ -32,7 +32,6 @@ public class Category {
     public Integer getCategoryId() {
         return categoryId;
     }
-
     public void setCategoryId(Integer categoryId) {
         this.categoryId = categoryId;
     }
@@ -40,7 +39,6 @@ public class Category {
     public String getCategoryName() {
         return categoryName;
     }
-
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
     }
@@ -48,7 +46,6 @@ public class Category {
     public String getDescription() {
         return description;
     }
-
     public void setDescription(String description) {
         this.description = description;
     }
