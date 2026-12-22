@@ -1,7 +1,7 @@
 package com.pluralsight.northwindapi.service;
 
 import com.pluralsight.northwindapi.model.*;
-import com.pluralsight.northwindapi.repository.OrderRepository;
+import com.pluralsight.northwindapi.repository.*;
 import org.springframework.stereotype.*;
 
 import java.util.*;
@@ -10,9 +10,15 @@ import java.util.*;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final OrderDetailRepository orderDetailRepository;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository,OrderDetailRepository orderDetailRepository) {
         this.orderRepository = orderRepository;
+        this.orderDetailRepository = orderDetailRepository;
+    }
+
+    public Optional<OrderDetail> getOrderDetails(int orderId) {
+        return orderDetailRepository.findById(orderId);
     }
 
     public List<Order> getAllOrder() {

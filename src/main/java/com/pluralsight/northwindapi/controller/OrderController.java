@@ -28,6 +28,11 @@ public class OrderController {
         Optional<Order> product = productService.getOrderById(id);
         return product.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
+    @GetMapping("/{id}/Details")
+    public ResponseEntity<OrderDetail> getOrderDetails(@PathVariable int id) {
+        Optional<OrderDetail> product = productService.getOrderDetails(id);
+        return product.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
 
     @PostMapping
     public ResponseEntity<Order> addOrder(@RequestBody Order product) {
