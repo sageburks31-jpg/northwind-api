@@ -13,7 +13,6 @@ public class OrderDetail {
     @Column(name = "OrderID")
     private Integer orderId;
 
-    @Id
     @Column(name = "ProductID")
     private Integer productId;
 

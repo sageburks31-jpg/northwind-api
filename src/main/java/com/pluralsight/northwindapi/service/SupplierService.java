@@ -31,7 +31,7 @@ public class SupplierService {
     }
 
     public Supplier updateSupplier(int id, Supplier supplier) {
-        supplier.setSupplierID(id+1);
+        supplier.setSupplierID(id);
         return supplierRepository.save(supplier);
     }
 
